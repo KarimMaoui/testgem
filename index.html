@@ -848,14 +848,17 @@
       modalVideo.pause();
     } else if (step.video) {
       modalImg.style.display = "none";
+      modalImg.removeAttribute("src");
       modalVideo.style.display = "block";
       modalVideo.src = step.video;
-      modalVideo.currentTime = 0;
+      modalVideo.load();
       modalVideo.play().catch(() => {});
     } else {
       modalVideo.pause();
       modalVideo.style.display = "none";
       modalImg.style.display = "block";
+      modalImg.style.opacity = "0";
+      modalImg.onload = () => { modalImg.style.opacity = "1"; };
       modalImg.src = step.image;
       modalImg.alt = `Chapter ${i + 1}`;
     }
@@ -877,12 +880,18 @@
   function closeModal(advance) {
     modalVideo.pause();
     modal.classList.remove("open");
+    setTimeout(() => {
+      if (!modal.classList.contains("open")) {
+        modalImg.removeAttribute("src");
+        modalVideo.removeAttribute("src");
+      }
+    }, 450);
     if (!advance || modalFor === null) return;
     const i = modalFor;
     if (i < N - 1 && i < solved) setTimeout(() => travel(i + 1), 300);
     else if (i === N - 1 && solved === N && panel.dataset.final !== "1") setTimeout(() => travel(i, true), 300);
   }
-
+  
   modalBtn.onclick = () => closeModal(true);
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(false); });
   addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(false); });
