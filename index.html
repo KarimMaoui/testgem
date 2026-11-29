@@ -129,10 +129,10 @@
   .btn.alt:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
 
   /* ---------- Choices (after the epilogue) ---------- */
-  .panel.choices { display: block; }
+  .panel.choices { display: block; width: min(1120px, 100%); }
   .choices-head { text-align: center; margin-bottom: 2.6rem; }
   .choices-head .title { margin-top: .2rem; }
-  .options { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .options { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
   .option {
     position: relative; overflow: hidden; isolation: isolate;
     display: flex; flex-direction: column; align-items: flex-start; text-align: left;
@@ -541,12 +541,14 @@
   };
 
   const CHOICES = [
-    { city: "Lisbon",       country: "Portugal",  coord: "38.72° N · 9.14° W",
+    { city: "Lisbon",   country: "Portugal",     coord: "38.72° N · 9.14° W",
       image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Lisbon_%2836831596786%29_%28cropped%29.jpg/1280px-Lisbon_%2836831596786%29_%28cropped%29.jpg" },
-    { city: "Kyoto",        country: "Japan",     coord: "35.01° N · 135.77° E",
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg/1280px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg" },
-    { city: "Buenos Aires", country: "Argentina", coord: "34.60° S · 58.38° W",
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Puerto_Madero%2C_Buenos_Aires_%2840689219792%29_%28cropped%29.jpg/1280px-Puerto_Madero%2C_Buenos_Aires_%2840689219792%29_%28cropped%29.jpg" },
+    { city: "Lapland",  country: "Finland",      coord: "66.50° N · 25.73° E",
+      image: "images/lapland.jpg" },
+    { city: "Morocco",  country: "North Africa", coord: "31.63° N · 7.98° W",
+      image: "images/morocco.jpg" },
+    { city: "Maldives", country: "Indian Ocean", coord: "3.20° N · 73.22° E",
+      image: "images/maldives.jpg" },
   ];
 
   /* Add ?reset to the URL to start again from chapter 1 */
