@@ -96,21 +96,6 @@
   .title em { font-style: italic; }
   .sub { color: var(--ink-soft); margin: 1.2rem 0 2.4rem; font-size: 1.15rem; font-style: italic; line-height: 1.5; max-width: 30ch; }
 
-  .field { margin-bottom: 1.6rem; }
-  .field input {
-    width: 100%;
-    padding: .4rem 0 .6rem;
-    background: transparent;
-    border: 0; border-bottom: 1px solid var(--ink);
-    border-radius: 0;
-    color: var(--ink);
-    font-family: var(--display); font-style: italic; font-size: 1.9rem;
-    outline: none;
-    transition: border-color .3s;
-  }
-  .field input::placeholder { color: var(--ink-faint); }
-  .field input:focus { border-bottom-color: var(--accent); }
-
   .stack { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
   .btn {
     display: inline-flex; align-items: center; gap: .9rem;
@@ -174,17 +159,6 @@
   .linkback:hover { color: var(--accent); }
   .choice-msg { font-style: italic; font-size: 1.1rem; }
 
-  .status { min-height: 1.6rem; margin-top: 1.2rem; font-style: italic; font-size: 1.1rem; }
-  .status.ok  { color: var(--ink); }
-  .status.err { color: var(--accent); }
-
-  .panel.denied .field input { animation: denied .45s; border-bottom-color: var(--accent); }
-  @keyframes denied {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-8px); }
-    50% { transform: translateX(6px); }
-    75% { transform: translateX(-3px); }
-  }
   .panel.granted .numeral { animation: ink .9s var(--out); }
   @keyframes ink { 0% { color: var(--ink); } 100% { color: var(--accent); } }
 
@@ -400,145 +374,96 @@
 
 <script>
   /* =========================================================
-     CONFIGURATION — edit the passwords, images and videos here.
-     image / video: URL or local path (e.g. "videos/chapitre1.mp4")
+     CONFIGURATION — edit the images and videos here.
+     image / video: URL or local path (e.g. "videos/chapitre1.mov")
      ========================================================= */
-  const PASSWORDS = [
-    "Egypt",
-    "Path",
-    "Memories",
-    "Planes",
-    "Magician",
-    "Loving",
-    "Sacha",
-    "Stylist",
-    "Paulinal Paulinus",
-    "Tower",
-    "Yellow fever",
-    "Monet",
-    "Aging",
-    "Belly Dancer",
-    "test",
+  const STEPS = [
+    /* Chapter 1 */
+    {
+      video: "videos/chapitre1.mov",
+      text: "September 2, 2023, the day two souls met, and the quiet beginning of everything we were meant to become.",
+    },
+    /* Chapter 2 */
+    {
+      image: "images/chapitre2.jpg",
+      text: "From our first texts...",
+    },
+    /* Chapter 3 */
+    {
+      image: "images/chapitre3.jpg",
+      text: "To our first dates...",
+    },
+    /* Chapter 4 */
+    {
+      image: "images/chapitre4.jpg",
+      text: "To our first international trip!",
+    },
+    /* Chapter 5 */
+    {
+      image: "images/chapitre5.jpg",
+      text: "Keeping the magic that struck us at the Magic Lake.",
+    },
+    /* Chapter 6 */
+    {
+      image: "images/chapitre6.jpg",
+      text: "Falling in love more and more each day.",
+    },
+    /* Chapter 7 */
+    {
+      video: "videos/chapitre7.mov",
+      text: "Closing one year and welcoming the next, always side by side.",
+    },
+    /* Chapter 8 */
+    {
+      image: "images/chapitre 9.jpg",
+      text: "Building her Parisian style from scratch.",
+    },
+    /* Chapter 9 */
+    {
+      image: "images/polen.jpg",
+      text: "Rocking the first items we bought together in Paris everywhere she goes <3",
+    },
+    /* Chapter 10 */
+    {
+      image: "images/chapitre10.jpg",
+      text: "Celebrating our love years after years",
+    },
+    /* Chapter 11: Interactive Asia Map */
+    {
+      type: "map",
+      text: "Across Asia together, one stop at a time.",
+      stops: [
+        { city: "Bangkok",          country: "Thailand",  coords: [13.7563, 100.5018] },
+        { city: "Surat Thani",      country: "Thailand",  coords: [9.1382, 99.3217] },
+        { city: "Koh Tao",          country: "Thailand",  coords: [10.0956, 99.8404] },
+        { city: "Hanoi",            country: "Vietnam",   coords: [21.0285, 105.8542] },
+        { city: "Ho Chi Minh City", country: "Vietnam",   coords: [10.8231, 106.6297] },
+        { city: "Bali",             country: "Indonesia", coords: [-8.4095, 115.1889] },
+        { city: "Muscat",           country: "Oman",      coords: [23.5880, 58.3829] },
+        { city: "Dubai",            country: "UAE",       coords: [25.2048, 55.2708] },
+      ],
+    },
+    /* Chapter 12 */
+    {
+      image: "images/monet.jpg",
+      text: "Monet painted the gardens, but you are still my favorite masterpiece.",
+    },
+    /* Chapter 13 */
+    {
+      image: "images/seeyouagain.jpg",
+      text: "We've come a long way from where we began...",
+    },
+    /* Chapter 14 */
+    {
+      image: "images/bellydancer.jpg",
+      text: "And this year marked a huge milestone in our relationship with your visit to Wittenheim...",
+    },
+    /* Chapter 15 */
+    {
+      image: "images/test.jpg",
+      text: "And my visit to Williamsburg !",
+    },
   ];
-
-  const STEPS = PASSWORDS.map((password, i) => ({
-    password,
-    image: `https://picsum.photos/seed/etape${i + 1}/1000/600`,
-    text: `Description of the photo for chapter ${i + 1}. Replace this with your own words.`,
-  }));
-
-  /* Chapter 1: video + custom romantic text */
-  STEPS[0] = {
-    password: PASSWORDS[0],
-    video: "videos/chapitre1.mov",
-    text: "September 2, 2023, the day two souls met, and the quiet beginning of everything we were meant to become.",
-  };
-
-  /* Chapter 2: photo + custom text */
-  STEPS[1] = {
-    password: PASSWORDS[1],
-    image: "images/chapitre2.jpg",
-    text: "From our first texts...",
-  };
-
-  /* Chapter 3: photo + custom text */
-  STEPS[2] = {
-    password: PASSWORDS[2],
-    image: "images/chapitre3.jpg",
-    text: "To our first dates...",
-  };
-
-  /* Chapter 4: photo + custom text */
-  STEPS[3] = {
-    password: PASSWORDS[3],
-    image: "images/chapitre4.jpg",
-    text: "To our first international trip!",
-  };
-
-  /* Chapter 5: photo + custom text */
-  STEPS[4] = {
-    password: PASSWORDS[4],
-    image: "images/chapitre5.jpg",
-    text: "Keeping the magic that struck us at the Magic Lake.",
-  };
-
-  /* Chapter 6: photo + custom text */
-  STEPS[5] = {
-    password: PASSWORDS[5],
-    image: "images/chapitre6.jpg",
-    text: "Falling in love more and more each day.",
-  };
-
-  /* Chapter 7: video + custom text */
-  STEPS[6] = {
-    password: PASSWORDS[6],
-    video: "videos/chapitre7.mov",
-    text: "Closing one year and welcoming the next, always side by side.",
-  };
-
-  /* Chapter 8: photo + custom text */
-  STEPS[7] = {
-    password: PASSWORDS[7],
-    image: "images/chapitre 9.jpg",
-    text: "Building her Parisian style from scratch.",
-  };
-  /* Chapter 9: photo + custom text */
-  STEPS[8] = {
-    password: PASSWORDS[8],
-    image: "images/polen.jpg",
-    text: "Rocking the first items we bought together in Paris everywhere she goes <3",
-  };
-
-  /* Chapter 10: photo + custom text */
-  STEPS[9] = {
-    password: PASSWORDS[9],
-    image: "images/chapitre10.jpg",
-    text: "Celebrating our love years after years",
-  };
-
-  /* Chapter 11: Interactive Asia Map */
-  STEPS[10] = {
-    password: PASSWORDS[10],
-    type: "map",
-    text: "Across Asia together, one stop at a time.",
-    stops: [
-      { city: "Bangkok",          country: "Thailand",  coords: [13.7563, 100.5018] },
-      { city: "Surat Thani",      country: "Thailand",  coords: [9.1382, 99.3217] },
-      { city: "Koh Tao",          country: "Thailand",  coords: [10.0956, 99.8404] },
-      { city: "Hanoi",            country: "Vietnam",   coords: [21.0285, 105.8542] },
-      { city: "Ho Chi Minh City", country: "Vietnam",   coords: [10.8231, 106.6297] },
-      { city: "Bali",             country: "Indonesia", coords: [-8.4095, 115.1889] },
-      { city: "Muscat",           country: "Oman",      coords: [23.5880, 58.3829] },
-      { city: "Dubai",            country: "UAE",       coords: [25.2048, 55.2708] },
-    ],
-  };
-  /* Chapter 12: photo + custom text */
-  STEPS[11] = {
-    password: PASSWORDS[11],
-    image: "images/monet.jpg",
-    text: "Monet painted the gardens, but you are still my favorite masterpiece.",
-  };
-
-  /* Chapter 13: photo + custom text */
-  STEPS[12] = {
-    password: PASSWORDS[12],
-    image: "images/seeyouagain.jpg",
-    text: "We've come a long way from where we began...",
-  };
-
-  /* Chapter 14: photo + custom text */
-  STEPS[13] = {
-    password: PASSWORDS[13],
-    image: "images/bellydancer.jpg",
-    text: "And this year marked a huge milestone in our relationship with your visit to Wittenheim...",
-  };
-
-  /* Chapter 14: photo + custom text */
-  STEPS[14] = {
-    password: PASSWORDS[14],
-    image: "images/test.jpg",
-    text: "And my visit to Williamsburg !",
-  };
 
   const CHOICES = [
     { city: "Lisbon",   country: "Portugal",     coord: "38.72° N · 9.14° W",
@@ -561,7 +486,6 @@
   let busy = false;
 
   const $ = id => document.getElementById(id);
-  const normalize = s => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, "");
   const roman = n => {
     const map = [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
     let r = ""; for (const [v, s] of map) while (n >= v) { r += s; n -= v; } return r;
@@ -672,37 +596,19 @@
     }
 
     panel.innerHTML = layout(roman(n), "Chapter", `
-      <div class="tag">Sealed page</div>
+      <div class="tag">Chapter ${roman(n)}</div>
       ${title}
-      <p class="sub">Enter the password to turn the page.</p>
-      <form id="f" autocomplete="off">
-        <div class="field"><input id="pw" type="text" placeholder="Password" aria-label="Password" spellcheck="false"></div>
-        <div class="stack"><button class="btn" type="submit">Open ${arrow}</button></div>
-      </form>
-      <div class="status" id="status"></div>`);
+      <p class="sub">Open this page to continue the story.</p>
+      <div class="stack"><button class="btn" id="b-open" type="button">Open ${arrow}</button></div>`);
 
-    $("f").onsubmit = e => {
-      e.preventDefault();
+    $("b-open").onclick = () => {
       if (busy) return;
-      const input = $("pw"), status = $("status");
-      if (normalize(input.value) === normalize(STEPS[current].password)) {
-        busy = true;
-        input.disabled = true;
-        status.className = "status ok";
-        status.textContent = "That's the one.";
-        panel.classList.add("granted");
-        solved = current + 1;
-        localStorage.setItem(STORAGE_KEY, solved);
-        renderFrise();
-        setTimeout(() => { busy = false; openModal(current); }, 800);
-      } else {
-        status.className = "status err";
-        status.textContent = "That's not the word.";
-        panel.classList.remove("denied");
-        void panel.offsetWidth;
-        panel.classList.add("denied");
-        input.select();
-      }
+      busy = true;
+      panel.classList.add("granted");
+      solved = Math.max(solved, current + 1);
+      localStorage.setItem(STORAGE_KEY, solved);
+      renderFrise();
+      setTimeout(() => { busy = false; openModal(current); }, 350);
     };
   }
 
@@ -727,7 +633,6 @@
     setTimeout(() => {
       panel.classList.remove("enter-fwd", "enter-back");
       busy = false;
-      $("pw")?.focus();
     }, 1800);
   }
 
@@ -891,7 +796,7 @@
     if (i < N - 1 && i < solved) setTimeout(() => travel(i + 1), 300);
     else if (i === N - 1 && solved === N && panel.dataset.final !== "1") setTimeout(() => travel(i, true), 300);
   }
-  
+
   modalBtn.onclick = () => closeModal(true);
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(false); });
   addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(false); });
@@ -901,7 +806,7 @@
   renderPanel();
   renderFrise();
   panel.classList.add("enter-fwd");
-  setTimeout(() => { panel.classList.remove("enter-fwd"); $("pw")?.focus(); }, 1000);
+  setTimeout(() => { panel.classList.remove("enter-fwd"); }, 1000);
 </script>
 </body>
 </html>
