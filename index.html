@@ -530,7 +530,14 @@
   STEPS[13] = {
     password: PASSWORDS[13],
     image: "images/bellydancer.jpg",
-    text: "And this year marked a huge milestone in our relationship with your visit to Wittenheim.",
+    text: "And this year marked a huge milestone in our relationship with your visit to Wittenheim...",
+  };
+
+  /* Chapter 14: photo + custom text */
+  STEPS[14] = {
+    password: PASSWORDS[14],
+    image: "images/usa.jpg",
+    text: "And my visit to Williamsburg !",
   };
 
   const CHOICES = [
@@ -619,7 +626,7 @@
       panel.innerHTML = `
         <div class="choices-head">
           <div class="tag">The next step</div>
-          <h1 class="title">Where do we go <em>from here?</em></h1>
+          <h1 class="title">So, where do we go <em>next ?</em></h1>
         </div>
         <div class="options" id="options">
           ${CHOICES.map((c, k) => `
